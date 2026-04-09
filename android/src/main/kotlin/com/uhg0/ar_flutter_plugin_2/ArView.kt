@@ -36,6 +36,7 @@ import io.github.sceneview.gesture.MoveGestureDetector
 import io.github.sceneview.gesture.RotateGestureDetector
 import io.github.sceneview.math.Position
 import io.github.sceneview.math.Transform
+import io.github.sceneview.math.toTransform
 import io.github.sceneview.model.ModelInstance
 import io.github.sceneview.node.ModelNode
 import io.github.sceneview.node.Node
@@ -43,9 +44,6 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import io.github.sceneview.math.Position as ScenePosition
-import io.github.sceneview.math.Rotation as SceneRotation
-import io.github.sceneview.math.Scale as SceneScale
 import io.github.sceneview.texture.ImageTexture
 import io.github.sceneview.material.setTexture
 import io.github.sceneview.ar.scene.PlaneRenderer
@@ -224,7 +222,6 @@ class ArView(
             sceneView.modelLoader.loadModelInstance(fileLocation)?.let { modelInstance ->
                 object : ModelNode(
                     modelInstance = modelInstance,
-                    scaleToUnits = transformation.first().toFloat(),
                 ) {
                     override fun onMove(detector: MoveGestureDetector, e: MotionEvent): Boolean {
                             if (handlePans) {
@@ -287,6 +284,7 @@ class ArView(
                     isPositionEditable = handlePans
                     isRotationEditable = handleRotation
                     name = nodeData["name"] as? String
+                    transform = transformation.toDoubleArray().toTransform()
                 }
             } ?: run {
                 null
@@ -646,46 +644,24 @@ class ArView(
     result: MethodChannel.Result,
 ) {
     try {
-        if (handlePans || handleRotation) {
-            val name = call.argument<String>("name")
-            val newTransformation: ArrayList<Double>? = call.argument<ArrayList<Double>>("transformation")
+        val name = call.argument<String>("name")
+        val newTransformation: ArrayList<Double>? = call.argument<ArrayList<Double>>("transformation")
 
-            if (name == null) {
-                result.error("INVALID_ARGUMENT", "Node name is required", null)
-                return
-            }
-            nodesMap[name]?.let { node ->
-                newTransformation?.let { transform ->
-                    if (transform.size != 16) {
-                        result.error("INVALID_TRANSFORMATION", "Transformation must be a 4x4 matrix (16 values)", null)
-                        return
-                    }
-
-                    node.apply {
-                        transform(
-                            position = ScenePosition(
-                                x = transform[12].toFloat(),
-                                y = transform[13].toFloat(),
-                                z = transform[14].toFloat()
-                            ),
-                            rotation = SceneRotation(
-                                x = kotlin.math.atan2(transform[6].toFloat(), transform[10].toFloat()),
-                                y = kotlin.math.atan2(-transform[2].toFloat(), 
-                                    kotlin.math.sqrt(transform[6].toFloat() * transform[6].toFloat() + 
-                                    transform[10].toFloat() * transform[10].toFloat())),
-                                z = kotlin.math.atan2(transform[1].toFloat(), transform[0].toFloat())
-                            ),
-                            scale = SceneScale(
-                                x = kotlin.math.sqrt((transform[0] * transform[0] + transform[1] * transform[1] + transform[2] * transform[2]).toFloat()),
-                                y = kotlin.math.sqrt((transform[4] * transform[4] + transform[5] * transform[5] + transform[6] * transform[6]).toFloat()),
-                                z = kotlin.math.sqrt((transform[8] * transform[8] + transform[9] * transform[9] + transform[10] * transform[10]).toFloat())
-                            )
-                        )
-                    }
-                    result.success(null)
-                } ?: result.error("INVALID_TRANSFORMATION", "Transformation is required", null)
-            } ?: result.error("NODE_NOT_FOUND", "Node with name $name not found", null)
+        if (name == null) {
+            result.error("INVALID_ARGUMENT", "Node name is required", null)
+            return
         }
+        nodesMap[name]?.let { node ->
+            newTransformation?.let { transform ->
+                if (transform.size != 16) {
+                    result.error("INVALID_TRANSFORMATION", "Transformation must be a 4x4 matrix (16 values)", null)
+                    return
+                }
+
+                node.transform = transform.toDoubleArray().toTransform()
+                result.success(null)
+            } ?: result.error("INVALID_TRANSFORMATION", "Transformation is required", null)
+        } ?: result.error("NODE_NOT_FOUND", "Node with name $name not found", null)
     } catch (e: Exception) {
         result.error("TRANSFORM_NODE_ERROR", e.message, null)
     }
