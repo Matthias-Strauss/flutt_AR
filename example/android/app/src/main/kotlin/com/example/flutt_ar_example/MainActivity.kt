@@ -1,4 +1,4 @@
-package com.example.object_gestures_runner
+package com.example.flutt_ar_example
 
 import io.flutter.embedding.android.FlutterActivity
 

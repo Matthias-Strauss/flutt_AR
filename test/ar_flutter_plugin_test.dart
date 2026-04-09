@@ -1,9 +1,9 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ar_flutter_plugin_2/ar_flutter_plugin.dart';
+import 'package:flutt_ar/flutt_ar.dart';
 
 void main() {
-  const MethodChannel channel = MethodChannel('ar_flutter_plugin_2');
+  const MethodChannel channel = MethodChannel('flutt_ar');
 
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -18,6 +18,6 @@ void main() {
   });
 
   test('getPlatformVersion', () async {
-    expect(await ArFlutterPlugin.platformVersion, '42');
+    expect(await FluttArPlugin.platformVersion, '42');
   });
 }

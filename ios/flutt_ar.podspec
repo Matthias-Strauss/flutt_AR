@@ -1,17 +1,17 @@
 #
 # To learn more about a Podspec see http://guides.cocoapods.org/syntax/podspec.html.
-# Run `pod lib lint ar_flutter_plugin_2.podspec` to validate before publishing.
+# Run `pod lib lint flutt_ar.podspec` to validate before publishing.
 #
 Pod::Spec.new do |s|
-  s.name             = 'ar_flutter_plugin_2'
+  s.name             = 'flutt_ar'
   s.version          = '0.6.2'
   s.summary          = 'A Flutter plugin for shared AR experiences.'
   s.description      = <<-DESC
 A Flutter plugin for shared AR experiences supporting Android and iOS.
                        DESC
-  s.homepage         = 'https://uhg0.com'
+  s.homepage         = 'https://github.com/Matthias-Strauss/flutt_AR'
   s.license          = { :file => '../LICENSE' }
-  s.author           = { 'Hugo Lefèvre' => 'contact@uhg0.com' }
+  s.author           = { 'Matthias Strauss' => '139340565+Matthias-Strauss@users.noreply.github.com' }
   s.source           = { :path => '.' }
   s.source_files = 'Classes/**/*'
   s.dependency 'Flutter'

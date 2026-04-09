@@ -1,6 +1,6 @@
-# Report on AR Flutter Plugin 2
+# Report on flutt_ar
 
-This report is organized and analyzed based on all the relevant code in the repository [ar_flutter_plugin_2](https://github.com/hlefe/ar_flutter_plugin_2). This plugin is a Flutter AR (Augmented Reality) plugin that implements ARCore support on Android (via [sceneview-android](https://github.com/sceneview/sceneview-android)) and ARKit support on iOS, while also integrating the Google Cloud Anchor API for shared/cloud anchor functionalities.
+This report is organized and analyzed based on all the relevant code in the repository [flutt_ar](https://github.com/Matthias-Strauss/flutt_AR). This plugin is a Flutter AR (Augmented Reality) plugin that implements ARCore support on Android (via [sceneview-android](https://github.com/sceneview/sceneview-android)) and ARKit support on iOS, while also integrating the Google Cloud Anchor API for shared/cloud anchor functionalities.
 
 The article focuses on the following aspects:
 
@@ -47,10 +47,10 @@ From a code perspective, the Flutter layer mainly provides several managers (e.g
 
 The Flutter side is mainly divided into the following key parts:
 
-1. **`ar_flutter_plugin.dart`**
+1. **`flutt_ar.dart`**
 
    - This is a simple export file that exports some externally available `ARView` widget.
-   - It also defines an `ArFlutterPlugin` class internally as a placeholder, while the actual core functionality is implemented elsewhere.
+   - It also defines an `FluttArPlugin` class internally as a placeholder, while the actual core functionality is implemented elsewhere.
 
 2. **`widgets/ar_view.dart`**
 
@@ -128,7 +128,7 @@ This will invoke the corresponding implementation on Android or iOS via the `Met
 
 ## 3. Implementation on the iOS Platform (Plugin - iOS)
 
-The core entry point on the iOS side is `SwiftArFlutterPlugin.swift`, where an `IosARViewFactory` is registered to return a custom `IosARView`.
+The core entry point on the iOS side is `SwiftFluttArPlugin.swift`, where an `IosARViewFactory` is registered to return a custom `IosARView`.
 
 ### Key iOS Classes
 
@@ -150,7 +150,7 @@ The core entry point on the iOS side is `SwiftArFlutterPlugin.swift`, where an `
 
 The main structure on the Android side includes:
 
-1. **`ArFlutterPlugin.kt`**
+1. **`FluttArPlugin.kt`**
 
    - Implements the entry points for the Flutter plugin: `onAttachedToEngine` / `onDetachedFromEngine` / `onAttachedToActivity`, etc.
    - When the plugin is created by Flutter, it registers an `ArViewFactory` and listens for Activity lifecycle events.
@@ -249,7 +249,7 @@ Common interaction methods include:
 
    ```yaml
    dependencies:
-     ar_flutter_plugin_2: ^0.0.3
+     flutt_ar: ^0.0.3
    ```
 
 2. **Add Camera Permissions on iOS**
@@ -264,7 +264,7 @@ Common interaction methods include:
 3. **Import and Place the `ARView`:**
 
    ```dart
-   import 'package:ar_flutter_plugin_2/ar_flutter_plugin.dart';
+   import 'package:flutt_ar/flutt_ar.dart';
 
    class MyARPage extends StatefulWidget { ... }
 
@@ -370,7 +370,7 @@ The repository’s `examples` folder contains many examples, such as `cloud_anch
 
 ## Summary
 
-The `ar_flutter_plugin_2` builds an easy-to-use API on the Flutter side using several managers (`ARSessionManager`, `ARObjectManager`, `ARAnchorManager`, `ARLocationManager`, etc.) to manage the underlying native AR SDKs (with Android using SceneView + ARCore and iOS using ARKit + ARCore Cloud Anchors). The key features include:
+The `flutt_ar` builds an easy-to-use API on the Flutter side using several managers (`ARSessionManager`, `ARObjectManager`, `ARAnchorManager`, `ARLocationManager`, etc.) to manage the underlying native AR SDKs (with Android using SceneView + ARCore and iOS using ARKit + ARCore Cloud Anchors). The key features include:
 
 - Plane detection and rendering
 - 3D model loading (local, web, or app file system)
@@ -383,7 +383,7 @@ The main steps for using the plugin are: add the dependency, configure camera pe
 For more detailed information, please refer to:
 
 - The examples contained in the `examples/` folder
-- [cloudAnchorSetup.md](https://github.com/hlefe/ar_flutter_plugin_2/blob/main/cloudAnchorSetup.md) for details on Cloud Anchors
+- [cloudAnchorSetup.md](https://github.com/Matthias-Strauss/flutt_AR/blob/main/cloudAnchorSetup.md) for details on Cloud Anchors
 - The default `README.md` and source code comments
 
 If you wish to customize the underlying implementation, you can further modify the native code for Android (`ArView.kt` / `ArViewFactory.kt`) or iOS (`IosARView.swift` / `CloudAnchorHandler.swift`). The plugin is currently under continuous development, and contributions via Issues or PRs are very welcome.

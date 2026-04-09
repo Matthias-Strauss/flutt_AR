@@ -1,4 +1,4 @@
-import 'package:ar_flutter_plugin_2/models/ar_anchor.dart';
+import 'package:flutt_ar/models/ar_anchor.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/material.dart';
 

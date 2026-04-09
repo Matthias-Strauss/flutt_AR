@@ -1,6 +1,6 @@
-# ar_flutter_plugin_2_example
+# flutt_ar_example
 
-Example app for `ar_flutter_plugin_2`.
+Example app for `flutt_ar`.
 
 ## Getting Started
 

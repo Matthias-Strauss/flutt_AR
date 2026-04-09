@@ -1,9 +1,9 @@
-import 'package:ar_flutter_plugin_2/ar_flutter_plugin.dart';
-import 'package:ar_flutter_plugin_2/datatypes/config_planedetection.dart';
-import 'package:ar_flutter_plugin_2/managers/ar_anchor_manager.dart';
-import 'package:ar_flutter_plugin_2/managers/ar_location_manager.dart';
-import 'package:ar_flutter_plugin_2/managers/ar_object_manager.dart';
-import 'package:ar_flutter_plugin_2/managers/ar_session_manager.dart';
+import 'package:flutt_ar/flutt_ar.dart';
+import 'package:flutt_ar/datatypes/config_planedetection.dart';
+import 'package:flutt_ar/managers/ar_anchor_manager.dart';
+import 'package:flutt_ar/managers/ar_location_manager.dart';
+import 'package:flutt_ar/managers/ar_object_manager.dart';
+import 'package:flutt_ar/managers/ar_session_manager.dart';
 import 'package:flutter/material.dart';
 
 class DebugOptionsPage extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:ar_flutter_plugin_2_example/main.dart';
+import 'package:flutt_ar_example/main.dart';
 
 void main() {
   testWidgets('launcher renders example titles', (WidgetTester tester) async {

@@ -1,6 +1,6 @@
 {
-    "name": "object_gestures_runner",
-    "short_name": "object_gestures_runner",
+    "name": "flutt_ar_example",
+    "short_name": "flutt_ar_example",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
